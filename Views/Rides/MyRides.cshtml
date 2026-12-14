@@ -1,0 +1,47 @@
+﻿@model IEnumerable<GoTogetherApp.Models.Ride>
+@{
+    ViewData["Title"] = "My Offered Rides";
+}
+
+<h2>My Offered Rides</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Route</th>
+            <th>Departure Time</th>
+            <th>Vehicle</th>
+            <th>Available Seats</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var ride in Model)
+        {
+            <tr>
+                <td>@ride.Route</td>
+                <td>@ride.DepartureTime.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@ride.VehicleInfo</td>
+                <td>@ride.AvailableSeats</td>
+                <td>@ride.Status</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@ride.RideID" class="btn btn-sm btn-warning">Edit</a>
+                    @if (ride.Status == "Active")
+                    {
+                        <form asp-action="Cancel" method="post" class="d-inline">
+                            <input type="hidden" name="id" value="@ride.RideID" />
+                            <button type="submit" class="btn btn-sm btn-secondary"
+                                    onclick="return confirm('Cancel this ride offer?');">Cancel</button>
+                        </form>
+                    }
+                    <form asp-action="Delete" method="post" class="d-inline">
+                        <input type="hidden" name="id" value="@ride.RideID" />
+                        <button type="submit" class="btn btn-sm btn-danger"
+                                onclick="return confirm('Permanently delete this ride?');">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

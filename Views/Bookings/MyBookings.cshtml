@@ -1,0 +1,36 @@
+﻿@model IEnumerable<GoTogetherApp.Models.Booking>
+@{
+    ViewData["Title"] = "My Bookings";
+}
+
+<h2>My Reserved Seats</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Route</th>
+            <th>Departure Time</th>
+            <th>Vehicle</th>
+            <th>Booked On</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var b in Model)
+        {
+            <tr>
+                <td>@b.Route</td>
+                <td>@b.DepartureTime.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@b.VehicleInfo</td>
+                <td>@b.BookingDate.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>
+                    <form asp-action="Cancel" method="post" class="d-inline">
+                        <input type="hidden" name="bookingId" value="@b.BookingID" />
+                        <button type="submit" class="btn btn-sm btn-danger"
+                                onclick="return confirm('Cancel this seat reservation?');">Cancel Booking</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

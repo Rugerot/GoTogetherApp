@@ -1,0 +1,17 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="p-4 bg-light rounded-3 border">
+    <h1 class="display-6">GoTogether</h1>
+    <p class="lead">Employee Carpooling &amp; Commute Coordination System</p>
+    <p>
+        Share empty vehicle seats with coworkers along your daily commute route, reduce travel costs,
+        and coordinate rides quickly in one simple place.
+    </p>
+    <div class="mt-3">
+        <a class="btn btn-primary me-2" asp-controller="Rides" asp-action="Index">View Available Rides</a>
+        <a class="btn btn-success me-2" asp-controller="Rides" asp-action="Create">Post a Ride Offer</a>
+        <a class="btn btn-outline-secondary" asp-controller="Account" asp-action="Login">Employee Login</a>
+    </div>
+</div>

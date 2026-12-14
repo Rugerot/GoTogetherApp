@@ -1,0 +1,36 @@
+﻿@model GoTogetherApp.Models.Ride
+@{
+    ViewData["Title"] = "Post Ride Offer";
+}
+
+<h2>Post a Ride Offer</h2>
+<hr />
+
+<form asp-action="Create" method="post" class="col-md-6">
+    <div class="mb-3">
+        <label asp-for="Route" class="form-label">Departure Area / Route</label>
+        <input asp-for="Route" class="form-control" placeholder="e.g., Kimironko -> Kigali Heights" />
+        <span asp-validation-for="Route" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="DepartureTime" class="form-label">Departure Time</label>
+        <input asp-for="DepartureTime" type="datetime-local" class="form-control" />
+        <span asp-validation-for="DepartureTime" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="VehicleInfo" class="form-label">Vehicle Model &amp; Plate Number</label>
+        <input asp-for="VehicleInfo" class="form-control" placeholder="e.g., Toyota Corolla - RAD 412 B" />
+        <span asp-validation-for="VehicleInfo" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="AvailableSeats" class="form-label">Available Seats</label>
+        <input asp-for="AvailableSeats" type="number" min="1" class="form-control" />
+        <span asp-validation-for="AvailableSeats" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-success">Publish Ride</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,47 @@
+﻿@model IEnumerable<GoTogetherApp.Models.Ride>
+@{
+    ViewData["Title"] = "Available Rides";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Available Rides</h2>
+    <a asp-action="Create" class="btn btn-success">Post a Ride Offer</a>
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Driver</th>
+            <th>Route</th>
+            <th>Departure Time</th>
+            <th>Vehicle</th>
+            <th>Available Seats</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var ride in Model)
+        {
+            <tr>
+                <td>@ride.DriverName</td>
+                <td>@ride.Route</td>
+                <td>@ride.DepartureTime.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@ride.VehicleInfo</td>
+                <td>@ride.AvailableSeats</td>
+                <td>
+                    @if (ride.AvailableSeats > 0)
+                    {
+                        <form asp-controller="Bookings" asp-action="Book" method="post" class="d-inline">
+                            <input type="hidden" name="rideId" value="@ride.RideID" />
+                            <button type="submit" class="btn btn-sm btn-primary">Book Seat</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Full</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

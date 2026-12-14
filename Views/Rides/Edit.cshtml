@@ -1,0 +1,44 @@
+﻿@model GoTogetherApp.Models.Ride
+@{
+    ViewData["Title"] = "Edit Ride";
+}
+
+<h2>Edit Ride Offer</h2>
+<hr />
+
+<form asp-action="Edit" method="post" class="col-md-6">
+    <input type="hidden" asp-for="RideID" />
+    <div class="mb-3">
+        <label asp-for="Route" class="form-label">Departure Area / Route</label>
+        <input asp-for="Route" class="form-control" />
+        <span asp-validation-for="Route" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="DepartureTime" class="form-label">Departure Time</label>
+        <input asp-for="DepartureTime" type="datetime-local" class="form-control" />
+        <span asp-validation-for="DepartureTime" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="VehicleInfo" class="form-label">Vehicle Model &amp; Plate Number</label>
+        <input asp-for="VehicleInfo" class="form-control" />
+        <span asp-validation-for="VehicleInfo" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="AvailableSeats" class="form-label">Available Seats</label>
+        <input asp-for="AvailableSeats" type="number" min="0" class="form-control" />
+        <span asp-validation-for="AvailableSeats" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Status" class="form-label">Status</label>
+        <select asp-for="Status" class="form-select">
+            <option value="Active">Active</option>
+            <option value="Cancelled">Cancelled</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+    <a asp-action="MyRides" class="btn btn-secondary">Back</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

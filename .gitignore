@@ -1,0 +1,28 @@
+﻿## Visual Studio / .NET build & temporary outputs
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+*.userprefs
+*.cache
+*.pdb
+*.dll
+*.exe
+*.nupkg
+*.snk
+
+## Logs & local test artifacts
+*.log
+logs/
+TestResults/
+
+## OS & editor clutter
+.DS_Store
+Thumbs.db
+*.swp
+
+## Local secrets / environment overrides (keep appsettings.json if using local dev string)
+appsettings.*.local.json
